@@ -1,0 +1,44 @@
+
+seriolno    id   name sal deptid login
+
+1>select * from (select srno,id,dense_rank()over(order by id desc)as rownum from emp)
+where rownum =1;
+
+2>select sal from (select sal,dense_rank() over(order by sal desc) as rank from emp)
+where rank <=3;
+
+3>delete from emp where row_id not in (select max(row_id) from emp group by empno having count(*) >=1);
+
+>select * from emp where sal >(select avg(sal) from emp);
+
+
+4>How would you find purchases made in the last 6 months?
+select c.cust_id,c.name from customer c ON left join trasaction t 
+On customer c.customer_id =t.customer_id  AND transaction_date >=current_Date-INTERVAL'6MONTHS'
+WHERE t.customer IS NULL;
+
+
+
+df -h
+ps -aux |grep "processname"
+kill -9 pid 
+
+chmod 777 filename
+
+tar -cvzf *.txt
+
+crontab -e 
+./testfile 
+bash testfile 
+
+
+begain
+statement
+end 
+
+
+
+
+
+
+
